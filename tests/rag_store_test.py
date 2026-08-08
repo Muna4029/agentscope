@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Test the RAG store implementations."""
 import os
+import shutil
 from unittest import IsolatedAsyncioTestCase
 
 from agentscope.message import TextBlock
@@ -17,9 +18,12 @@ class RAGStoreTest(IsolatedAsyncioTestCase):
 
     async def asyncSetUp(self) -> None:
         """Set up before each test."""
-        # Remove the test database file after the test
+        # Remove the test database path before running tests.
         if os.path.exists("./milvus_demo.db"):
-            os.remove("./milvus_demo.db")
+            if os.path.isdir("./milvus_demo.db"):
+                shutil.rmtree("./milvus_demo.db")
+            else:
+                os.remove("./milvus_demo.db")
 
     async def test_qdrant_store(self) -> None:
         """Test the QdrantStore implementation."""
@@ -127,6 +131,9 @@ class RAGStoreTest(IsolatedAsyncioTestCase):
 
     async def asyncTearDown(self) -> None:
         """Clean up after tests."""
-        # Remove Milvus Lite database file
+        # Remove Milvus Lite database path
         if os.path.exists("./milvus_demo.db"):
-            os.remove("./milvus_demo.db")
+            if os.path.isdir("./milvus_demo.db"):
+                shutil.rmtree("./milvus_demo.db")
+            else:
+                os.remove("./milvus_demo.db")
