@@ -27,6 +27,14 @@ class RAGStoreTest(IsolatedAsyncioTestCase):
 
     async def test_qdrant_store(self) -> None:
         """Test the QdrantStore implementation."""
+        try:
+            import qdrant_client  # noqa: F401
+        except ImportError:
+            self.skipTest(
+                "Skipping QdrantStore test because qdrant-client is not installed. "
+                "Install it with `pip install qdrant-client` to enable this test."
+            )
+
         store = QdrantStore(
             location=":memory:",
             collection_name="test",
@@ -79,6 +87,15 @@ class RAGStoreTest(IsolatedAsyncioTestCase):
 
     async def test_milvus_lite_store(self) -> None:
         """Test the MilvusLiteStore implementation."""
+        try:
+            import pymilvus  # noqa: F401
+            import milvus_lite  # noqa: F401
+        except ImportError as e:
+            self.skipTest(
+                "Skipping MilvusLiteStore test because pymilvus[milvus_lite] is not installed. "
+                "Install it with `pip install pymilvus[milvus_lite]` to enable this test."
+            )
+
         store = MilvusLiteStore(
             uri="./milvus_demo.db",
             collection_name="test_milvus",
