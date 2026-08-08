@@ -3,7 +3,10 @@
 from typing import Any, Literal
 
 from mcp.client.sse import sse_client
-from mcp.client.streamable_http import streamablehttp_client
+try:
+    from mcp.client.streamable_http import streamablehttp_client
+except ImportError:  # pragma: no cover
+    from mcp.client.streamable_http import streamable_http_client as streamablehttp_client
 
 from ._stateful_client_base import StatefulClientBase
 
