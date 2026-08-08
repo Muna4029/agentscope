@@ -268,7 +268,8 @@ class ReMeLongTermMemoryBase(LongTermMemoryBase, metaclass=ABCMeta):
         embedding_dimensions = embedding_model.dimensions
         config_args.append(
             "embedding_model.default.params={"
-            f"\"dimensions\": {embedding_dimensions}" "}"
+            f'"dimensions": {embedding_dimensions}'
+            "}",
         )
 
         # Attempt to import and initialize ReMe
